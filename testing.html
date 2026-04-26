@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Server Hosting Marketplace</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        [x-cloak] { display: none !important; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900" x-data="hostingStore()">
+
+    <nav class="bg-blue-600 text-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <i class="fas fa-server text-2xl text-yellow-400"></i>
+                <span class="text-xl font-bold tracking-wider">HOSTING<span class="text-yellow-400">PEDIA</span></span>
+            </div>
+            <div class="hidden md:flex space-x-6">
+                <a href="#" class="hover:text-yellow-400">Beranda</a>
+                <a href="#" class="hover:text-yellow-400">Layanan</a>
+                <a href="#" class="hover:text-yellow-400">Kontak</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="bg-blue-700 text-white py-16 px-6">
+        <div class="container mx-auto text-center">
+            <h1 class="text-4xl md:text-5xl font-extrabold mb-4 uppercase tracking-tight">Katalog Penjualan Server</h1>
+            <p class="text-lg opacity-90 max-w-2xl mx-auto">Infrastruktur cloud terbaik dengan performa tinggi untuk bisnis dan aplikasi Anda.</p>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-6 py-12">
+        
+        <div class="flex justify-between items-center mb-10">
+            <h2 class="text-2xl font-bold border-l-4 border-blue-600 pl-4 uppercase">Daftar Produk</h2>
+            <div class="text-sm text-slate-500">Menampilkan <span x-text="products.length"></span> Paket Server</div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <template x-for="product in products" :key="product.id">
+                <div class="bg-white rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-100 overflow-hidden flex flex-col">
+                    <div class="relative">
+                        <img :src="product.image" :alt="product.name" class="w-full h-56 object-cover">
+                        <div class="absolute top-4 right-4 bg-blue-600 text-white text-xs font-bold px-3 py-1 rounded-full shadow-lg">
+                            <span x-text="product.category"></span>
+                        </div>
+                    </div>
+
+                    <div class="p-6 flex-grow">
+                        <h3 class="text-xl font-bold mb-2 group-hover:text-blue-600" x-text="product.name"></h3>
+                        
+                        <ul class="text-sm text-slate-600 space-y-2 mb-6">
+                            <template x-for="spec in product.specs">
+                                <li class="flex items-center">
+                                    <i class="fas fa-check-circle text-green-500 mr-2 text-xs"></i>
+                                    <span x-text="spec"></span>
+                                </li>
+                            </template>
+                        </ul>
+
+                        <div class="flex items-center space-x-2 mb-4">
+                            <div class="flex text-yellow-400">
+                                <template x-for="i in 5">
+                                    <i class="fas fa-star" :class="i <= Math.round(product.rating) ? 'text-yellow-400' : 'text-slate-200'"></i>
+                                </template>
+                            </div>
+                            <span class="text-sm font-bold text-slate-700" x-text="product.rating"></span>
+                            <span class="text-xs text-slate-400" x-text="'(' + product.reviews + ' Review)'"></span>
+                        </div>
+
+                        <div class="mt-auto">
+                            <p class="text-slate-400 text-xs uppercase font-semibold">Mulai dari</p>
+                            <div class="flex items-baseline">
+                                <span class="text-2xl font-black text-blue-600" x-text="formatRupiah(product.price)"></span>
+                                <span class="text-sm text-slate-400 ml-1">/bln</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="px-6 py-4 bg-slate-50 border-t flex justify-between items-center">
+                        <div class="flex items-center text-xs font-medium text-slate-600">
+                            <i class="fas fa-shopping-cart mr-2 text-blue-500"></i>
+                            <span x-text="product.monthlySales + ' Pembelian bln ini'"></span>
+                        </div>
+                        <button class="bg-slate-900 text-white text-xs px-4 py-2 rounded-lg hover:bg-blue-600 transition">
+                            Pesan
+                        </button>
+                    </div>
+                </div>
+            </template>
+        </div>
+    </main>
+
+    <footer class="bg-slate-900 text-slate-400 py-12 mt-20 border-t border-slate-800">
+        <div class="container mx-auto px-6 text-center">
+            <p class="mb-4">© 2026 HostingPedia Indonesia. All Rights Reserved.</p>
+            <div class="flex justify-center space-x-6 text-xl">
+                <i class="fab fa-facebook hover:text-white cursor-pointer"></i>
+                <i class="fab fa-twitter hover:text-white cursor-pointer"></i>
+                <i class="fab fa-instagram hover:text-white cursor-pointer"></i>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function hostingStore() {
+            return {
+                products: [
+                    {
+                        id: 1,
+                        name: "Shared Hosting Pro",
+                        category: "Web Hosting",
+                        image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=600",
+                        specs: ["Unlimited SSD", "Gratis SSL", "CPanel Terbaru", "24/7 Support"],
+                        price: 45000,
+                        rating: 4.8,
+                        reviews: 124,
+                        monthlySales: 1540
+                    },
+                    {
+                        id: 2,
+                        name: "Cloud VPS High-Speed",
+                        category: "Virtual Server",
+                        image: "https://images.unsplash.com/photo-1451187530220-47e588e61ceb?q=80&w=600",
+                        specs: ["4 Core CPU", "8GB RAM", "160GB NVMe SSD", "Lokasi Jakarta"],
+                        price: 250000,
+                        rating: 4.9,
+                        reviews: 86,
+                        monthlySales: 432
+                    },
+                    {
+                        id: 3,
+                        name: "Dedicated Server XEON",
+                        category: "Bare Metal",
+                        image: "https://images.unsplash.com/photo-1563986768609-322da13575f3?q=80&w=600",
+                        specs: ["Intel Xeon E5", "64GB RAM", "2x 1TB SSD", "Bandwidth 1Gbps"],
+                        price: 1850000,
+                        rating: 4.7,
+                        reviews: 32,
+                        monthlySales: 15
+                    }
+                ],
+                formatRupiah(number) {
+                    return new Intl.NumberFormat('id-ID', {
+                        style: 'currency',
+                        currency: 'IDR',
+                        minimumFractionDigits: 0
+                    }).format(number);
+                }
+            }
+        }
+    </script>
+</body>
+</html>
